@@ -1,0 +1,61 @@
+<!-- Weather Information -->
+<!-- API help to get automatically updated weather information/ or any information
+by connecting to a weather API/or any api according to needs 
+Static Api means we have to update the information manually
+Dynamic Api means the information is updated automatically 
+258b4d9db7807ac505d19291db021852
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Information App</title>
+
+    <link rel="stylesheet" href="weather.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Weather Information</h1>
+
+        <input
+            type="text"
+            id="city"
+            placeholder="Enter city name"
+        >
+
+        <button onclick="getWeather()">Search</button>
+
+        <p id="loading"></p>
+
+        <div id="weather">
+
+            <h2 id="cityName"></h2>
+
+            <img id="weatherIcon" src="" alt="Weather Icon">
+
+            <p id="temperature"></p>
+
+            <p id="humidity"></p>
+
+            <p id="wind"></p>
+
+            <p id="condition"></p>
+
+        </div>
+
+        <p id="error"></p>
+
+    </div>
+
+    <script src="weather.js"></script>
+
+</body>
+
+</html>
