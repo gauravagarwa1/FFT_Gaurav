@@ -1,70 +1,51 @@
-const API_KEY = "769d852017655a3afc812bf5b9137f84";
+const API_KEY = "YOUR_OPENWEATHERMAP_API_KEY";
 
 function getWeather() {
+    const cityInput = document.getElementById("city");
+    const error = document.getElementById("error");
+    const loading = document.getElementById("loading");
+    const city = cityInput.value.trim();
 
-    let city = document.getElementById("city").value;
-
-    if (city === "") {
-
-        document.getElementById("error").innerHTML =
-            "Please enter a city name.";
-
+    if (!city) {
+        error.textContent = "Please enter a city name.";
         return;
     }
 
-    document.getElementById("loading").innerHTML =
-        "Loading...";
+    if (API_KEY === "YOUR_OPENWEATHERMAP_API_KEY" || !API_KEY) {
+        error.textContent = "Add your OpenWeatherMap API key in weather.js to enable live weather lookup.";
+        return;
+    }
 
-    document.getElementById("error").innerHTML = "";
+    loading.textContent = "Loading...";
+    error.textContent = "";
 
-    let url =
-        `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`;
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`;
 
     fetch(url)
-
-        .then(function(response) {
-
+        .then((response) => {
             if (!response.ok) {
-                throw new Error("City not found");
+                throw new Error(response.status === 404 ? "City not found" : "Weather service request failed");
             }
-
             return response.json();
         })
+        .then((data) => {
+            document.getElementById("cityName").textContent = data.name;
+            document.getElementById("temperature").textContent = `Temperature: ${data.main.temp} °C`;
+            document.getElementById("humidity").textContent = `Humidity: ${data.main.humidity}%`;
+            document.getElementById("wind").textContent = `Wind Speed: ${data.wind.speed} m/s`;
+            document.getElementById("condition").textContent = `Condition: ${data.weather[0].description}`;
 
-        .then(function(data) {
-
-            console.log(data);
-
-            document.getElementById("cityName").innerHTML =
-                data.name;
-
-            document.getElementById("temperature").innerHTML =
-                "Temperature: " + data.main.temp + " °C";
-
-            document.getElementById("humidity").innerHTML =
-                "Humidity: " + data.main.humidity + "%";
-
-            document.getElementById("wind").innerHTML =
-                "Wind Speed: " + data.wind.speed + " m/s";
-
-            document.getElementById("condition").innerHTML =
-                "Condition: " + data.weather[0].description;
-
-            let icon = data.weather[0].icon;
-
-            document.getElementById("weatherIcon").src =
-                `https://openweathermap.org/img/wn/${icon}@2x.png`;
-
-            document.getElementById("loading").innerHTML = "";
+            const icon = data.weather[0].icon;
+            document.getElementById("weatherIcon").src = `https://openweathermap.org/img/wn/${icon}@2x.png`;
+            document.getElementById("weatherIcon").alt = data.weather[0].description;
+            loading.textContent = "";
         })
-
-        .catch(function(error) {
-
-            document.getElementById("loading").innerHTML = "";
-
-            document.getElementById("error").innerHTML =
-                "City not found. Please try again.";
-
-            console.log(error);
+        .catch((error) => {
+            loading.textContent = "";
+            document.getElementById("error").textContent =
+                error.message === "City not found"
+                    ? "City not found. Please try again."
+                    : "Unable to load weather. Check your API key and connection.";
+            console.error(error);
         });
 }
