@@ -20,15 +20,35 @@ The previously hard-coded public API key has been removed from the browser sourc
 
 ## Browser screenshots
 
-These are real Chromium/Playwright captures made from this repository's HTML source. The five malformed section-width declarations in the portfolio page have been corrected to `width: 100%`; the screenshots show the updated full-width layout.
+These are Chromium/Playwright captures rendered from the repository's actual standalone HTML pages. The five malformed section-width declarations in the portfolio page have been corrected to `width: 100%`.
 
-![Portfolio home page](docs/screenshots/01-portfolio-home-actual.webp)
+**Portfolio home**
 
-![Portfolio projects section](docs/screenshots/02-portfolio-projects-actual.webp)
+![Portfolio home page](docs/screenshots/01-portfolio-home.png)
 
-The to-do-list capture shows the pending-filter state after adding sample tasks. It was made with an in-page local-storage shim so the standalone HTML could run in an isolated browser document; persistence across reloads was not tested.
+**Portfolio project section**
 
-![To-do list pending filter](docs/screenshots/03-todo-list-pending-filter-actual.webp)
+![Portfolio projects section](docs/screenshots/02-portfolio-projects.png)
+
+**To-do list with sample tasks**
+
+![To-do list active state](docs/screenshots/03-todo-list-active.png)
+
+**To-do list pending filter**
+
+![To-do list pending filter](docs/screenshots/04-todo-list-pending.png)
+
+**Weather app interface**
+
+![Weather application input screen](docs/screenshots/05-weather-app.png)
+
+The weather screenshot shows the idle interface only. Live API lookup was not tested after the hard-coded API key was removed; configure your own key locally before testing it.
+
+**Transition and animation exercise**
+
+![Transition and animation exercise](docs/screenshots/06-transition-animation.png)
+
+The to-do list currently updates its rows, but its total-task counter still displays zero after adding tasks. That issue is visible in the browser capture and remains to be fixed.
 
 ## Notes
 
