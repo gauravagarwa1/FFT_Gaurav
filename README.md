@@ -20,7 +20,7 @@ The previously hard-coded public API key has been removed from the browser sourc
 
 ## Browser screenshots
 
-These are real Chromium/Playwright captures made from this repository's HTML source. The portfolio shots show the existing page layout as currently implemented; the narrow content width is visible and has not been hidden or retouched.
+These are real Chromium/Playwright captures made from this repository's HTML source. The five malformed section-width declarations in the portfolio page have been corrected to `width: 100%`; the screenshots show the updated full-width layout.
 
 ![Portfolio home page](docs/screenshots/01-portfolio-home-actual.webp)
 
