@@ -26,11 +26,9 @@ These are real Chromium/Playwright captures made from this repository's HTML sou
 
 ![Portfolio projects section](docs/screenshots/02-portfolio-projects-actual.webp)
 
-The to-do list screenshots show two added tasks and the pending-filter state. The capture was made with an in-page local-storage shim so the standalone HTML could run in an isolated browser document; persistence across reloads was not tested.
+The to-do-list capture shows the pending-filter state after adding sample tasks. It was made with an in-page local-storage shim so the standalone HTML could run in an isolated browser document; persistence across reloads was not tested.
 
-![To-do list with tasks](docs/screenshots/03-todo-list-active-actual.webp)
-
-![To-do list pending filter](docs/screenshots/04-todo-list-pending-filter-actual.webp)
+![To-do list pending filter](docs/screenshots/03-todo-list-pending-filter-actual.webp)
 
 ## Notes
 
